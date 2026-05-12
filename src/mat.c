@@ -1978,8 +1978,8 @@ Mat_VarFree(matvar_t *matvar)
                                 Mat_VarFree(fields[i]);
                         }
                     }
-                    free(matvar->data);
                 }
+                free(matvar->data);
                 break;
             case MAT_C_CELL:
                 if ( !matvar->mem_conserve ) {
@@ -1989,8 +1989,8 @@ Mat_VarFree(matvar_t *matvar)
                         for ( i = 0; i < nelems; i++ )
                             Mat_VarFree(cells[i]);
                     }
-                    free(matvar->data);
                 }
+                free(matvar->data);
                 break;
             case MAT_C_SPARSE:
                 if ( !matvar->mem_conserve ) {
