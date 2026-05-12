@@ -5092,6 +5092,7 @@ Mat_VarReadData5(mat_t *mat, matvar_t *matvar, void *data, const int *start, con
         z.avail_in = 0;
         err = Inflate(mat, &z, tag, 4, NULL);
         if ( err ) {
+            inflateEnd(&z);
             return err;
         }
         if ( mat->byteswap ) {
@@ -5101,6 +5102,7 @@ Mat_VarReadData5(mat_t *mat, matvar_t *matvar, void *data, const int *start, con
         if ( !(tag[0] & 0xffff0000) ) { /* Data is NOT packed in the tag */
             err = Inflate(mat, &z, tag + 1, 4, NULL);
             if ( err ) {
+                inflateEnd(&z);
                 return err;
             }
             if ( mat->byteswap ) {
@@ -5167,7 +5169,7 @@ Mat_VarReadData5(mat_t *mat, matvar_t *matvar, void *data, const int *start, con
                 z.avail_in = 0;
                 err = Inflate(mat, &z, tag, 4, NULL);
                 if ( err ) {
-                    return err;
+                    inflateEnd(&z); return err;
                 }
                 if ( mat->byteswap ) {
                     (void)Mat_uint32Swap(tag);
@@ -5234,7 +5236,7 @@ Mat_VarReadData5(mat_t *mat, matvar_t *matvar, void *data, const int *start, con
                 z.avail_in = 0;
                 err = Inflate(mat, &z, tag, 4, NULL);
                 if ( err ) {
-                    return err;
+                    inflateEnd(&z); return err;
                 }
                 if ( mat->byteswap ) {
                     (void)Mat_uint32Swap(tag);
@@ -5332,7 +5334,7 @@ Mat_VarReadDataLinear5(mat_t *mat, matvar_t *matvar, void *data, int start, int 
         }
         err = Inflate(mat, &z, tag, 4, NULL);
         if ( err ) {
-            return err;
+            inflateEnd(&z); return err;
         }
         if ( mat->byteswap ) {
             (void)Mat_uint32Swap(tag);
@@ -5342,7 +5344,7 @@ Mat_VarReadDataLinear5(mat_t *mat, matvar_t *matvar, void *data, int start, int 
         if ( !(tag[0] & 0xffff0000) ) { /* Data is NOT packed in the tag */
             err = Inflate(mat, &z, tag + 1, 4, NULL);
             if ( err ) {
-                return err;
+                inflateEnd(&z); return err;
             }
             if ( mat->byteswap ) {
                 (void)Mat_uint32Swap(tag + 1);
@@ -5409,7 +5411,7 @@ Mat_VarReadDataLinear5(mat_t *mat, matvar_t *matvar, void *data, int start, int 
             z.avail_in = 0;
             err = Inflate(mat, &z, tag, 4, NULL);
             if ( err ) {
-                return err;
+                inflateEnd(&z); return err;
             }
             if ( mat->byteswap ) {
                 (void)Mat_uint32Swap(tag);
